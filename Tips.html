@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI CLI Download & Install Hub</title>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin: 24px; background:#f7fafc; color:#0f172a; }
+    .container { max-width:1000px; margin:0 auto; }
+    header { display:flex; align-items:center; gap:12px; margin-bottom:18px;}
+    h1{ margin:0; font-size:1.6rem;}
+    .card { background:white; border-radius:12px; padding:18px; box-shadow:0 6px 18px rgba(2,6,23,0.06); margin-bottom:14px; }
+    .card h2{ margin:0 0 8px 0; font-size:1.1rem; }
+    .meta { font-size:0.9rem; color:#475569; margin-bottom:8px; }
+    .cmd { background:#0f172a; color:#f8fafc; padding:10px;border-radius:8px; font-family:monospace; overflow:auto; white-space:nowrap; }
+    .buttons { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
+    button.copy { background:#06b6d4; color:white; border:0;padding:8px 10px;border-radius:8px; cursor:pointer; }
+    a.button { text-decoration:none; padding:8px 10px; background:#efefef; border-radius:8px; color:#111827; }
+    footer { margin-top:18px; font-size:0.85rem; color:#475569; }
+    .badge { font-size:0.75rem; padding:4px 8px; background:#eef2ff; color:#3730a3; border-radius:999px; margin-left:8px; }
+    .small { font-size:0.85rem; color:#334155; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI CLI Download & Install Hub</h1>
+      <span class="badge">Includes Node.js</span>
+    </header>
+
+    <!-- OpenAI CLI -->
+    <section class="card" id="openai">
+      <h2>OpenAI CLI</h2>
+      <div class="meta">Description: Community/open-source command-line clients for the OpenAI API (Python-based clients commonly available).</div>
+      <div class="small">Common install (Python/pip):</div>
+      <pre class="cmd" id="cmd-openai">pip install openai-cli
+# then set OPENAI_API_KEY env var or use flags</pre>
+      <div class="buttons">
+        <button class="copy" data-target="cmd-openai">Copy command</button>
+        <a class="button" href="https://github.com/peterdemin/openai-cli" target="_blank" rel="noopener">OpenAI CLI (GitHub)</a>
+        <a class="button" href="https://platform.openai.com/account/api-keys" target="_blank" rel="noopener">Get OpenAI API Key</a>
+      </div>
+    </section>
+
+    <!-- Hugging Face CLI -->
+    <section class="card" id="huggingface">
+      <h2>Hugging Face — `hf` CLI (from huggingface_hub)</h2>
+      <div class="meta">Description: `huggingface_hub` provides the `hf` CLI for login, repo and file operations on the Hugging Face Hub.</div>
+      <div class="small">Install (Python):</div>
+      <pre class="cmd" id="cmd-hf">pip install huggingface_hub
+# then: huggingface-cli login
+# or: hf login</pre>
+      <div class="buttons">
+        <button class="copy" data-target="cmd-hf">Copy commands</button>
+        <a class="button" href="https://huggingface.co/docs/huggingface_hub/main/en/guides/cli" target="_blank" rel="noopener">Hugging Face CLI docs</a>
+      </div>
+    </section>
+
+    <!-- Replicate CLI -->
+    <section class="card" id="replicate">
+      <h2>Replicate CLI</h2>
+      <div class="meta">Description: Official Replicate CLI to run & manage models from terminal (Homebrew/Go or build from source).</div>
+      <div class="small">macOS (Homebrew) install example:</div>
+      <pre class="cmd" id="cmd-replicate">brew tap replicate/tap
+brew install replicate
+# replicate login
+</pre>
+      <div class="buttons">
+        <button class="copy" data-target="cmd-replicate">Copy commands</button>
+        <a class="button" href="https://github.com/replicate/cli" target="_blank" rel="noopener">Replicate CLI (GitHub)</a>
+        <a class="button" href="https://replicate.com" target="_blank" rel="noopener">Replicate home</a>
+      </div>
+    </section>
+
+    <!-- Cohere CLI / scripts -->
+    <section class="card" id="cohere">
+      <h2>Cohere (community CLI / SDK)</h2>
+      <div class="meta">Description: Cohere provides SDKs; community/third-party CLI wrappers exist (install scripts or npm/pip SDK installs).</div>
+      <div class="small">Example: install TypeScript SDK (for building CLI tools) or community CLI installer:</div>
+      <pre class="cmd" id="cmd-cohere"># TypeScript / Node usage
+npm install cohere-ai
+
+# community CLI installer (example script)
+curl -sL https://raw.githubusercontent.com/plyght/cohere-cli/main/install.sh | bash
+</pre>
+      <div class="buttons">
+        <button class="copy" data-target="cmd-cohere">Copy commands</button>
+        <a class="button" href="https://docs.cohere.com/v2/docs/get-started-installation" target="_blank" rel="noopener">Cohere install & SDK docs</a>
+        <a class="button" href="https://github.com/plyght/cohere-cli" target="_blank" rel="noopener">Cohere community CLI (GitHub)</a>
+      </div>
+    </section>
+
+    <!-- Anthropic community CLI -->
+    <section class="card" id="anthropic">
+      <h2>Anthropic — community CLI examples</h2>
+      <div class="meta">Description: Anthropic (Claude) official SDKs exist; community-made CLIs provide terminal access (see GitHub repos).</div>
+      <div class="small">Example install (community repo using Python):</div>
+      <pre class="cmd" id="cmd-anthropic"># clone and use a community CLI (example)
+git clone https://github.com/dvcrn/anthropic-cli.git
+cd anthropic-cli
+pip install -r requirements.txt
+# then follow repo README
+</pre>
+      <div class="buttons">
+        <button class="copy" data-target="cmd-anthropic">Copy commands</button>
+        <a class="button" href="https://github.com/dvcrn/anthropic-cli" target="_blank" rel="noopener">Anthropic community CLI (GitHub)</a>
+        <a class="button" href="https://www.anthropic.com" target="_blank" rel="noopener">Anthropic home</a>
+      </div>
+    </section>
+
+    <!-- Node.js -->
+    <section class="card" id="node">
+      <h2>Node.js (official download)</h2>
+      <div class="meta">Description: Node.js is the runtime commonly used for many CLI tools (install Node first for npm-based CLIs).</div>
+      <div class="small">Official downloads / installers:</div>
+      <pre class="cmd" id="cmd-node"># Visit official downloads page (choose OS and installer)
+# https://nodejs.org/en/download</pre>
+      <div class="buttons">
+        <button class="copy" data-target="cmd-node">Copy link text</button>
+        <a class="button" href="https://nodejs.org/en/download" target="_blank" rel="noopener">Node.js Official Downloads</a>
+        <a class="button" href="https://docs.npmjs.com/downloading-and-installing-node-js-and-npm/" target="_blank" rel="noopener">npm / Node install notes</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>Notes:</div>
+      <ul>
+        <li class="small">This page lists commonly-used CLIs and community CLIs. Some vendors publish official SDKs (Python/Node) rather than a first-party CLI — the commands above reflect common, up-to-date installation methods from official docs and well-known repositories. :contentReference[oaicite:1]{index=1}</li>
+        <li class="small">If you want additional CLIs added (e.g., local agent CLIs like <code>codex-cli</code>, <code>llama.cpp</code>, or private enterprise CLIs), tell me which ones and I’ll extend the page with exact install commands and package links.</li>
+      </ul>
+      <div style="margin-top:8px; font-size:0.85rem; color:#475569">Generated: quick AI CLI download hub</div>
+    </footer>
+  </div>
+
+  <script>
+    // copy button behavior
+    document.querySelectorAll('button.copy').forEach(btn=>{
+      btn.addEventListener('click', async ()=> {
+        const id = btn.getAttribute('data-target');
+        const el = document.getElementById(id);
+        const text = el ? el.innerText : '';
+        try{
+          await navigator.clipboard.writeText(text);
+          btn.textContent = 'Copied!';
+          setTimeout(()=> btn.textContent = 'Copy command', 1400);
+        }catch(e){
+          alert('Copy failed — select and copy manually.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
